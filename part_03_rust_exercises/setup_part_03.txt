@@ -1,0 +1,14 @@
+git clone https://github.com/mainmatter/100-exercises-to-learn-rust.git \
+    /tmp/100-exercises-rust-source
+
+mkdir -p part_03_rust_exercises
+
+rsync -a --exclude='.git' \
+    /tmp/100-exercises-rust-source/ \
+    part_03_rust_exercises/
+
+----------------------------
+
+# To test for the exercise 01_intro/00_welcome:
+cd exercises/01_intro/00_welcome
+cargo test
