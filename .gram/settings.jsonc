@@ -1,0 +1,12 @@
+{
+  "lsp": {
+    "rust-analyzer": {
+      "initialization_options": {
+        "linkedProjects": [
+          "./Cargo.toml",
+          "./part_03_rust_exercises/Cargo.toml"
+        ]
+      }
+    }
+  }
+}

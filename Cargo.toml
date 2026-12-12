@@ -9,5 +9,5 @@ members = [
 resolver = "2"
 
 exclude = [
-    "part_01_rust_book/chap_14_Cargo_CratesIO/sub_03_CargoWorkspaces_MultiPackages"
+    "part_01_rust_book/chap_14_Cargo_CratesIO/sub_03_CargoWorkspaces_MultiPackages",
 ]

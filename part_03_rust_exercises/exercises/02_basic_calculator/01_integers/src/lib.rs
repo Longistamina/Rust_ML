@@ -1,6 +1,6 @@
 fn compute(a: u32, b: u32) -> u32 {
     // TODO: change the line below to fix the compiler error and make the tests pass.
-    let multiplier: u8 = 4;
+    let multiplier: u32 = 4;
     a + b * multiplier
 }
 
@@ -13,3 +13,12 @@ mod tests {
         assert_eq!(compute(1, 2), 9);
     }
 }
+
+// -------------------- Original Problem -------------------- //
+/*
+fn compute(a: u32, b: u32) -> u32 {
+    // TODO: change the line below to fix the compiler error and make the tests pass.
+    let multiplier: u8 = 4;
+    a + b * multiplier
+}
+*/

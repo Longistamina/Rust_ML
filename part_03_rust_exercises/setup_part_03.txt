@@ -12,3 +12,23 @@ rsync -a --exclude='.git' \
 # To test for the exercise 01_intro/00_welcome:
 cd exercises/01_intro/00_welcome
 cargo test
+
+----------------------------
+
+cd Rust_ML
+mkdir .gram (or .zed)
+cd .gram (or .zed)
+touch settings.jsonc (or settings.json)
+
+{
+  "lsp": {
+    "rust-analyzer": {
+      "initialization_options": {
+        "linkedProjects": [
+          "./Cargo.toml",
+          "./part_03_rust_exercises/Cargo.toml"
+        ]
+      }
+    }
+  }
+}

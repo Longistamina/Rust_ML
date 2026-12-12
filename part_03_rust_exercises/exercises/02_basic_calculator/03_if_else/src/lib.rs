@@ -2,7 +2,13 @@
 /// `13` if `n` is divisible by `3`,
 /// `17` otherwise.
 fn magic_number(n: u32) -> u32 {
-    todo!()
+    if (n % 2).eq(&0u32) {
+        12
+    } else if (n % 3).eq(&0u32) {
+        13
+    } else {
+        17
+    }
 }
 
 #[cfg(test)]
@@ -34,3 +40,13 @@ mod tests {
         assert_eq!(magic_number(233), 17);
     }
 }
+
+// -------------------- Original Problem -------------------- //
+/*
+/// Return `12` if `n` is even,
+/// `13` if `n` is divisible by `3`,
+/// `17` otherwise.
+fn magic_number(n: u32) -> u32 {
+    todo!()
+}
+*/
