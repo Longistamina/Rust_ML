@@ -12,6 +12,12 @@ pub fn factorial(n: u32) -> u32 {
     }
     result
 }
+/*
+In Cargo.toml of the root directory (part_03_rust_exercises), add this:
+
+[profile.dev]
+overflow-checks = false
+ */
 
 #[cfg(test)]
 mod tests {

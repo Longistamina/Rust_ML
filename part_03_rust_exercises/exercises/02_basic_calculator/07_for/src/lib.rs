@@ -1,6 +1,14 @@
 // Rewrite the factorial function using a `for` loop.
 pub fn factorial(n: u32) -> u32 {
-    todo!()
+    // todo!()
+    let mut result: u32 = 1;
+    if n > 1 {
+        for i in 1..=n {
+            result = result * i
+        }
+    }
+
+    result
 }
 
 #[cfg(test)]
@@ -27,3 +35,11 @@ mod tests {
         assert_eq!(factorial(5), 120);
     }
 }
+
+// -------------------- Original Problem -------------------- //
+/*
+// Rewrite the factorial function using a `for` loop.
+pub fn factorial(n: u32) -> u32 {
+    todo!()
+}
+*/
