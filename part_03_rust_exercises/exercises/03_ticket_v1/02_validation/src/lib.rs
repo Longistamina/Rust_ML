@@ -18,7 +18,18 @@ impl Ticket {
     // as well as some `String` methods. Use the documentation of Rust's standard library
     // to find the most appropriate options -> https://doc.rust-lang.org/std/string/struct.String.html
     fn new(title: String, description: String, status: String) -> Self {
-        todo!();
+        if title.bytes().len().gt(&50) || title.bytes().len().eq(&0) {
+            panic!("The title byte length should be between [1, 50], yours {}!", title.bytes().len())
+        }
+
+        if description.bytes().len().gt(&500) || description.bytes().len().eq(&0) {
+            panic!("The description byte length should be between [1, 500], yours {}!", description.bytes().len())
+        }
+
+        if (status != "To-Do".to_string()) && (status != "In Progress".to_string()) && (status != "Done".to_string()) {
+            panic!("The status should be `To-Do`, `In Progress` or `Done` only, yours {}!", status)
+        }
+
         Self {
             title,
             description,
@@ -72,3 +83,35 @@ mod tests {
         Ticket::new(valid_title(), valid_description(), "In Progress".into());
     }
 }
+
+// -------------------- Original Problem -------------------- //
+/*
+struct Ticket {
+    title: String,
+    description: String,
+    status: String,
+}
+
+impl Ticket {
+    // TODO: implement the `new` function.
+    //  The following requirements should be met:
+    //   - Only `To-Do`, `In Progress`, and `Done` statuses are allowed.
+    //   - The `title` and `description` fields should not be empty.
+    //   - the `title` should be at most 50 bytes long.
+    //   - the `description` should be at most 500 bytes long.
+    //  The method should panic if any of the requirements are not met.
+    //  You can find the needed panic messages in the tests.
+    //
+    // You'll have to use what you learned in the previous exercises,
+    // as well as some `String` methods. Use the documentation of Rust's standard library
+    // to find the most appropriate options -> https://doc.rust-lang.org/std/string/struct.String.html
+    fn new(title: String, description: String, status: String) -> Self {
+        todo!();
+        Self {
+            title,
+            description,
+            status,
+        }
+    }
+}
+*/
