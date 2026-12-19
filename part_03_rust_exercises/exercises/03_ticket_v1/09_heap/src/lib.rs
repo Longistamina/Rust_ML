@@ -13,6 +13,33 @@ mod tests {
 
     #[test]
     fn string_size() {
+        assert_eq!(size_of::<String>(), 24); // String's stack data has pointer, length and capacity. Each occupies 1 usize
+                                             // This machine is 64-bit -> 1 usize = 64 bits -> 8 bytes
+                                             // 8 * 3 = 24
+    }
+
+    #[test]
+    fn ticket_size() {
+        // This is a tricky question!
+        // The "intuitive" answer happens to be the correct answer this time,
+        // but, in general, the memory layout of structs is a more complex topic.
+        // If you're curious, check out the "Type layout" section of The Rust Reference
+        // https://doc.rust-lang.org/reference/type-layout.html for more information.
+        assert_eq!(size_of::<Ticket>(), 72); // 24 * 3 = 72
+    }
+}
+
+// -------------------- Original Problem -------------------- //
+/*
+// TODO: based on what you learned in this section, replace `todo!()` with
+//  the correct **stack size** for the respective type.
+#[cfg(test)]
+mod tests {
+    use super::Ticket;
+    use std::mem::size_of;
+
+    #[test]
+    fn string_size() {
         assert_eq!(size_of::<String>(), todo!());
     }
 
@@ -26,3 +53,4 @@ mod tests {
         assert_eq!(size_of::<Ticket>(), todo!());
     }
 }
+*/
