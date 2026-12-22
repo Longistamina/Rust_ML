@@ -34,8 +34,8 @@ impl Ticket {
         }
     }
 
-    pub fn title(&self) -> &String {
-        &self.title
+    pub fn title(&self) -> &String { // &self means `self: &Self`
+        &self.title // this means &(self.title), NOT (&self).title
     }
 
     pub fn description(&self) -> &String {

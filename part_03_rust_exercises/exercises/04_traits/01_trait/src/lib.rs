@@ -3,6 +3,32 @@
 //
 // Then implement the trait for `u32` and `i32`.
 
+trait IsEven {
+    fn is_even(&self) -> bool;
+}
+
+impl IsEven for u32 {
+    fn is_even(&self) -> bool {
+        if self % 2 == 0 { // &self means `self: &Self`, so self here refers to `&u32`
+            true
+        }
+        else {
+            false
+        }
+    }
+}
+
+impl IsEven for i32 {
+    fn is_even(&self) -> bool {
+        if self % 2 == 0 {
+            true
+        }
+        else {
+            false
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -21,3 +47,13 @@ mod tests {
         assert!(!(-1i32).is_even());
     }
 }
+
+// -------------------- Original Problem -------------------- //
+/*
+// Define a trait named `IsEven` that has a method `is_even` that returns a `true` if `self` is
+// even, otherwise `false`.
+//
+// Then implement the trait for `u32` and `i32`.
+
+... nothing comes next
+*/
